@@ -1,0 +1,83 @@
+:root{
+  --bg: #cfeff8;
+  --header: #00b5ad;
+  --nav: #27c37b;
+  --aside: #7ee081;
+  --content: #1593bb;
+  --section: #054a73;
+  --footer: #00b5ad;
+  --radius: 6px;
+  --gap: 18px;
+  --pad: 22px;
+  --text: #ffffff;
+  --text-dark: #003144;
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+}
+
+/* ======== GRID LAYOUT ======== */
+.layout{
+  min-height: 100dvh;
+  display: grid;
+  gap: var(--gap);
+  padding: var(--gap);
+  grid-template-columns: 290px 1fr;
+  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-areas:
+    "header   header"
+    "nav      nav"
+    "aside    content"
+    "aside    section"
+    "footer   footer";
+}
+
+/* ======== SEMANTIC AREAS ======== */
+.header  { grid-area: header; background: var(--header); }
+.nav     { grid-area: nav;    background: var(--nav); }
+.aside   { grid-area: aside;  background: var(--aside); }
+.content { grid-area: content;background: var(--content); }
+.section { grid-area: section;background: var(--section); }
+.footer  { grid-area: footer; background: var(--footer); }
+
+/* ======== COMMON BOX STYLING ======== */
+.box{
+  padding: var(--pad);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.box h1, .box h2, .box p, .box li, .box a { margin: 0; color: var(--text); }
+.box a { text-decoration: none; font-weight: 600; }
+
+/* Opcional: estilos internos del nav */
+.nav__list{
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex; justify-content: center; gap: 1rem;
+}
+
+/* ======== RESPONSIVE (móvil) ======== */
+@media (max-width: 800px){
+  .layout{
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto auto;
+    grid-template-areas:
+      "header"
+      "nav"
+      "content"
+      "section"
+      "aside"
+      "footer";
+  }
+  .aside { min-height: 180px; }
+}
+
